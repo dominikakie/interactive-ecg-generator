@@ -7,7 +7,7 @@ def main() -> None:
     print("=" * 65)
     print("Starting Synthetic ECG Live Monitor...")
     print(f"Sampling Rate: {FS} Hz | Initial Autonomic Tone: {DEFAULT_TONE}")
-    print("Move the slider to change sympathetic / parasympathetic balance.")
+    print("Adjust Autonomic Tone and P, Q, R, S, T wave parameters.")
     print("Close the display window to exit.")
     print("=" * 65)
 

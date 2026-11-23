@@ -28,6 +28,13 @@ R_WAVE = {"offset": 0.000,  "width": 0.012, "amp": 1.00}
 S_WAVE = {"offset": 0.015,  "width": 0.015, "amp": -0.25}
 T_WAVE = {"base_width": 0.060, "ref_rr": 0.80, "amp": 0.30}
 
+# DEFAULT WAVE AMPLITUDES (DIAGRAM 11)
+DEFAULT_P_AMP = P_WAVE["amp"]
+DEFAULT_Q_AMP = Q_WAVE["amp"]
+DEFAULT_R_AMP = R_WAVE["amp"]
+DEFAULT_S_AMP = S_WAVE["amp"]
+DEFAULT_T_AMP = T_WAVE["amp"]
+
 # MONITOR DISPLAY & UI SETTINGS
 WINDOW_SEC = 6.0
 BUFFER_SIZE = int(FS * WINDOW_SEC)
