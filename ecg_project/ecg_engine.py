@@ -3,12 +3,27 @@ from constants import *
 
 
 class ECGSimulationEngine:
-    def __init__(self, initial_tone: float = DEFAULT_TONE):
+    def __init__(
+        self,
+        initial_tone: float = DEFAULT_TONE,
+        p_amp: float = DEFAULT_P_AMP,
+        q_amp: float = DEFAULT_Q_AMP,
+        r_amp: float = DEFAULT_R_AMP,
+        s_amp: float = DEFAULT_S_AMP,
+        t_amp: float = DEFAULT_T_AMP,
+    ):
         self.v_sa = V_RESET
         self.tone = initial_tone
         self.tone_target = initial_tone
         self.sympathetic = self.tone
         self.parasympathetic = 1.0 - self.tone
+
+        # Diagram 11: Wave amplitudes / weights (Lead II ECG)
+        self.p_amp = p_amp
+        self.q_amp = q_amp
+        self.r_amp = r_amp
+        self.s_amp = s_amp
+        self.t_amp = t_amp
 
         self.i_net = I_BASE
         self.bpm = 60.0 * self.i_net
@@ -20,6 +35,21 @@ class ECGSimulationEngine:
 
     def set_target_tone(self, value: float) -> None:
         self.tone_target = float(np.clip(value, 0.0, 1.0))
+
+    def set_p_amp(self, value: float) -> None:
+        self.p_amp = float(value)
+
+    def set_q_amp(self, value: float) -> None:
+        self.q_amp = float(value)
+
+    def set_r_amp(self, value: float) -> None:
+        self.r_amp = float(value)
+
+    def set_s_amp(self, value: float) -> None:
+        self.s_amp = float(value)
+
+    def set_t_amp(self, value: float) -> None:
+        self.t_amp = float(value)
 
     @staticmethod
     def _gaussian(t: float, center: float, width: float, amplitude: float) -> float:
@@ -44,11 +74,11 @@ class ECGSimulationEngine:
         val = 0.0
         for b in self.beats:
             t_r = b["ts"] + b["tau_av"]
-            val += self._gaussian(t_now, b["ts"] + P_WAVE["offset"], P_WAVE["width"], P_WAVE["amp"])
-            val += self._gaussian(t_now, t_r + Q_WAVE["offset"],     Q_WAVE["width"], Q_WAVE["amp"])
-            val += self._gaussian(t_now, t_r + R_WAVE["offset"],     R_WAVE["width"], R_WAVE["amp"])
-            val += self._gaussian(t_now, t_r + S_WAVE["offset"],     S_WAVE["width"], S_WAVE["amp"])
-            val += self._gaussian(t_now, t_r + T_PEAK_RATIO * b["qt"], b["tw"],       T_WAVE["amp"])
+            val += self._gaussian(t_now, b["ts"] + P_WAVE["offset"], P_WAVE["width"], self.p_amp)
+            val += self._gaussian(t_now, t_r + Q_WAVE["offset"],     Q_WAVE["width"], self.q_amp)
+            val += self._gaussian(t_now, t_r + R_WAVE["offset"],     R_WAVE["width"], self.r_amp)
+            val += self._gaussian(t_now, t_r + S_WAVE["offset"],     S_WAVE["width"], self.s_amp)
+            val += self._gaussian(t_now, t_r + T_PEAK_RATIO * b["qt"], b["tw"],       self.t_amp)
         return val
 
     def step(self) -> float:
