@@ -2,52 +2,103 @@
 
 ## Project Description
 
-An interactive live monitor, biologically grounded **Lead II Electrocardiogram (ECG)** , developed for the **Intelligent Information Services (IIS)** course.
+An interactive, biologically grounded **Lead II Electrocardiogram (ECG) monitor**, developed as part of the **Intelligent Information Services (IIS)** course.
 
-The application simulates the Sinoatrial (SA) node pacemaker under autonomic nervous system control (Sympathetic / Parasympathetic balance) and projects the electrical activity onto a real-time Lead II ECG waveform using the **Gaussian Superposition Model**.
+The application simulates the Sinoatrial (SA) node pacemaker under autonomic nervous system control, incorporating the balance between sympathetic and parasympathetic activity. The generated cardiac activity is projected onto a real-time Lead II ECG waveform using the **Gaussian Superposition Model**.
+
+The project includes an interactive web-based ECG monitor and Python-based simulation components for exploring cardiac signal generation and physiological parameter modulation.
 
 ## Main Features
 
-- **Real-Time Lead II ECG Oscilloscope** — smooth, hospital-style live scrolling monitor (250 Hz sampling rate)
-- **Autonomic Tone Control (Block 1 — SA Node)** — adjust heart rate (BPM), PR interval, and QT interval dynamically
-- **Dynamic P, Q, R, S, T Wave Controls (Block 11)** — real-time sliders for individual wave amplitudes (`P`, `Q`, `R`, `S`, `T`) plus a one-click `Reset` button
-- **Web Version** — standalone browser monitor (`web_monitor/index.html`) that works on any device (Windows, macOS, tablet, phone) without installing Python
+- **Real-Time Lead II ECG Oscilloscope** — live visualization of the synthetic ECG waveform with a 250 Hz sampling frequency.
+- **Autonomic Tone Control (SA Node)** — adjust sympathetic and parasympathetic activity and observe its effects on heart rate (BPM), PR interval, and QT interval.
+- **Ion Currents Control** — independently adjust the funny current (I_f), L-type calcium current (I_CaL), and potassium current (I_K) to explore their influence on the generated ECG signal.
+- **Dynamic P, Q, R, S, T Wave Controls** — independently modify individual ECG wave amplitudes in Direct Waves mode.
+- **Live ECG Signal Analyzer** — extract waveform measurements, detect R-peaks, calculate heart rate and RR intervals, and display potential signal abnormalities based on predefined thresholds.
+- **Interactive Web Interface** — browser-based monitor with real-time visualization and controls, accessible without installing Python.
 
 ## Project Structure
 
 ```text
 interactive-ecg-generator/
-├── ecg_project/                  # Python Live Monitor (Matplotlib)
-│   ├── constants.py              # Physiological constants, defaults & UI colors
-│   ├── ecg_engine.py             # SA node pacemaker & Gaussian ECG engine
-│   ├── ecg_ui.py                 # Real-time oscilloscope & interactive sliders
-│   └── main.py                   # Application entry point
-├── web_monitor/                  # Standalone Web Version (no install needed)
-│   └── index.html                # 1-to-1 browser port of the live ECG monitor
-└── base_signal_representation/
-    └── model.ipynb               # Single-heartbeat Gaussian exploration notebook
+│
+├── index.html                      # Main web application entry point
+│
+├── web/                            # Web application resources
+│   ├── style.css                   # Application styling
+│   └── js/
+│       ├── constants.js            # Simulation constants and default values
+│       ├── engine.js               # ECG simulation engine
+│       ├── analyzer.js             # ECG signal analysis and peak detection
+│       └── ui.js                   # User interface and visualization logic
+│
+├── base_signal_representation/
+│   └── model.ipynb                 # Single-heartbeat Gaussian exploration notebook
+│
+├── ecg_project_v2/                 # Python ECG simulation project
+│
+├── ECG_Project_Report.docx        # Project report
+├── Possible_Research_Paths.docx   # Potential research directions
+│
+├── requirements.txt               # Python dependencies
+└── README.md
 ```
 
 ## Running the Application
 
-### 1. Web Version (Recommended for Non-Technical Users)
-No installation or downloads required — open directly in any browser:
-- **Online (GitHub Pages):** `https://dominikakie.github.io/interactive-ecg-generator/web_monitor/`
-- **Offline:** Double-click `web_monitor/index.html` to open it locally in Chrome, Edge, or Safari.
+### 1. Web Version (Recommended)
 
-### 2. Desktop Live Monitor (Python / Matplotlib)
-Install the required libraries (`numpy`, `matplotlib`) and run `main.py`:
+The web application can be accessed directly through a browser without installing Python or additional dependencies.
+
+**Online (GitHub Pages):**
+
+https://dominikakie.github.io/interactive-ecg-generator/
+
+**Offline:**
+
+Open `index.html` in Chrome, Edge, Firefox, or Safari.
+
+The application loads its styling and JavaScript modules from the `web/` directory.
+
+### 2. Python ECG Simulation
+
+Install the required Python dependencies:
 
 ```bash
-pip install numpy matplotlib
-cd ecg_project
+pip install -r requirements.txt
+```
+
+Navigate to the Python project directory:
+
+```bash
+cd ecg_project_v2
+```
+
+Run the application:
+
+```bash
 python main.py
 ```
 
+*Note: The Python entry point and module structure should match the files available in `ecg_project_v2/`.*
+
 ### 3. Exploratory Jupyter Notebook
-To inspect the foundational single-beat Gaussian waveform model:
+
+To explore the foundational Gaussian ECG waveform representation, launch Jupyter Notebook:
 
 ```bash
 jupyter notebook base_signal_representation/model.ipynb
 ```
 
+## Technologies
+
+- **Python** — simulation and computational components.
+- **NumPy** — numerical computations.
+- **Matplotlib** — Python-based signal visualization.
+- **HTML5** — web application structure.
+- **CSS3** — web interface styling.
+- **JavaScript** — real-time ECG simulation, visualization, and signal analysis.
+
+## Disclaimer
+
+This project is intended for educational and research purposes. The generated ECG signals and automated analysis are synthetic and should not be used for clinical diagnosis or medical decision-making.
