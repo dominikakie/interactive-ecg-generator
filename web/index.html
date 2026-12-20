@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IIS Project - Synthetic ECG Live Monitor (Ion Currents &amp; PQRST)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <div class="header-title">Synthetic ECG Monitor (Lead II)</div>
+      <label class="toggle-label">
+        <input type="checkbox" id="showPeaksChk" checked />
+        Show detected R-peaks on trace
+      </label>
+    </div>
+
+    <div class="monitor-wrap">
+      <canvas id="ecgCanvas"></canvas>
+    </div>
+
+    <div class="lower-grid">
+      <!-- LEFT CARD: CONTROLS -->
+      <div class="card">
+        <div class="tone-block">
+          <div class="section-title">Autonomic Tone Control (SA Node):</div>
+          <div class="slider-row">
+            <label for="toneSlider">Tone</label>
+            <input id="toneSlider" type="range" min="0.00" max="1.00" step="0.01" value="0.35" />
+            <span class="slider-val" id="toneVal">0.35</span>
+          </div>
+          <div class="tone-hints">
+            <span>&larr; Parasympathetic (slower)</span>
+            <span>Sympathetic (faster) &rarr;</span>
+          </div>
+        </div>
+
+        <!-- Mode Selector: Ion Currents (default) or Direct PQRST -->
+        <div class="mode-tabs">
+          <button id="tabCurrents" class="tab-btn active" type="button">Ion Currents (I_f, I_CaL, I_K)</button>
+          <button id="tabWaves" class="tab-btn" type="button">Direct Waves (P, Q, R, S, T)</button>
+        </div>
+
+        <!-- PANEL A: 3 ION CURRENTS -->
+        <div id="panelCurrents" class="tab-panel active">
+          <div class="mode-hint">
+            Adjust the three SA node ion currents directly. Moving <strong>Tone</strong> updates their baseline values; moving any current slider overrides it in real time.
+          </div>
+
+          <div class="slider-row">
+            <label for="ifSlider">Funny (I_f)</label>
+            <input id="ifSlider" type="range" min="0.20" max="1.80" step="0.01" value="0.79" />
+            <span class="slider-val" id="ifVal">0.79</span>
+          </div>
+          <div class="current-note">Pacemaker current: mainly controls heart rate (BPM / RR).</div>
+
+          <div class="slider-row">
+            <label for="icalSlider">Calcium (I_CaL)</label>
+            <input id="icalSlider" type="range" min="0.20" max="1.80" step="0.01" value="0.84" />
+            <span class="slider-val" id="icalVal">0.84</span>
+          </div>
+          <div class="current-note">Depolarization &amp; AV conduction: influences PR interval and QRS amplitude.</div>
+
+          <div class="slider-row">
+            <label for="ikSlider">Potassium (I_K)</label>
+            <input id="ikSlider" type="range" min="0.05" max="1.00" step="0.01" value="0.33" />
+            <span class="slider-val" id="ikVal">0.33</span>
+          </div>
+          <div class="current-note">Repolarization current: slows rate and shapes QT interval and T wave.</div>
+        </div>
+
+        <!-- PANEL B: DIRECT P, Q, R, S, T WAVES -->
+        <div id="panelWaves" class="tab-panel">
+          <div class="mode-hint">
+            Direct control of individual Lead II wave amplitudes [mV].
+          </div>
+          <div class="morphology-grid">
+            <div>
+              <div class="slider-row compact">
+                <label for="pSlider">P Wave</label>
+                <input id="pSlider" type="range" min="-0.20" max="0.60" step="0.01" value="0.15" />
+                <span class="slider-val" id="pVal">0.15</span>
+              </div>
+              <div class="slider-row compact">
+                <label for="qSlider">Q Wave</label>
+                <input id="qSlider" type="range" min="-0.60" max="0.10" step="0.01" value="-0.15" />
+                <span class="slider-val" id="qVal">-0.15</span>
+              </div>
+              <div class="slider-row compact">
+                <label for="rSlider">R Wave</label>
+                <input id="rSlider" type="range" min="0.00" max="2.00" step="0.01" value="1.00" />
+                <span class="slider-val" id="rVal">1.00</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="slider-row compact">
+                <label for="sSlider">S Wave</label>
+                <input id="sSlider" type="range" min="-0.80" max="0.10" step="0.01" value="-0.25" />
+                <span class="slider-val" id="sVal">-0.25</span>
+              </div>
+              <div class="slider-row compact">
+                <label for="tSlider">T Wave</label>
+                <input id="tSlider" type="range" min="-0.40" max="0.80" step="0.01" value="0.30" />
+                <span class="slider-val" id="tVal">0.30</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reset-row">
+          <button id="resetBtn" class="reset-btn" type="button">Reset</button>
+          <span class="reset-hint">Restore healthy defaults</span>
+        </div>
+      </div>
+
+      <!-- RIGHT CARD: LIVE ECG SIGNAL ANALYZER -->
+      <div class="card">
+        <div class="section-title">Live ECG Signal Analyzer:</div>
+
+        <div id="statusBanner" class="status-banner normal">
+          <div>
+            <div id="statusLabel" class="status-label">ANALYZING SIGNAL...</div>
+            <div id="statusSub" class="status-sub">Measuring R-peaks and P-QRS-T waves from the live ECG</div>
+          </div>
+        </div>
+
+        <div id="measuredStrip" class="measured-strip">
+          <span>Measured from signal: collecting beats...</span>
+        </div>
+
+        <div id="findingsList" class="findings-list">
+          <div class="normal-msg">Waiting for 2 complete heartbeats to measure heart rate and P-QRS-T waves...</div>
+        </div>
+
+        <div class="disclaimer">
+          Measurements are extracted directly from the live ECG waveform (R-peak slope detection and wave amplitude analysis). For educational and clinical review purposes only, not a medical diagnosis.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/constants.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/ui.js"></script>
+</html>
+
+</body>
