@@ -22,25 +22,29 @@ The project includes an interactive web-based ECG monitor and Python-based simul
 ```text
 interactive-ecg-generator/
 │
-├── index.html                      # Main web application entry point
-│
-├── web/                            # Web application resources
-│   ├── style.css                   # Application styling
-│   └── js/
-│       ├── constants.js            # Simulation constants and default values
-│       ├── engine.js               # ECG simulation engine
-│       ├── analyzer.js             # ECG signal analysis and peak detection
-│       └── ui.js                   # User interface and visualization logic
+├── ecg_project_v2/                 # Python ECG simulation project
+│   ├── constants.py                # Sampling rate, SA node, ion current coefficients & UI colors
+│   ├── ecg_engine.py               # ECGSimulationEngine (Ion Currents & Direct Waves modes)
+│   ├── ecg_analyzer.py             # ECGSignalAnalyzer (R-peak detection & clinical status)
+│   ├── ecg_ui.py                   # Real-time dark monitor, mode switches, sliders & analyzer panel
+│   └── main.py                     # Application entry point
 │
 ├── base_signal_representation/
 │   └── model.ipynb                 # Single-heartbeat Gaussian exploration notebook
 │
-├── ecg_project_v2/                 # Python ECG simulation project
+├── web/                            # Web monitor assets & JavaScript modules
+│   ├── style.css                   # Dark hospital monitor styling & layout
+│   └── js/
+│       ├── constants.js            # Sampling rate, SA node, ion current coefficients & defaults
+│       ├── engine.js               # ECG simulation engine (Ion Currents & Direct Waves modes)
+│       ├── analyzer.js             # Live R-peak detection & clinical status analyzer
+│       └── ui.js                   # Canvas rendering, mode switches, sliders & analyzer UI
 │
-├── ECG_Project_Report.docx        # Project report
-├── Possible_Research_Paths.docx   # Potential research directions
+├── index.html                      # Offline application entry point
 │
-├── requirements.txt               # Python dependencies
+├── ECG_Project_Report.docx         # Project report
+│
+├── requirements.txt                # Python dependencies
 └── README.md
 ```
 
@@ -56,9 +60,7 @@ https://dominikakie.github.io/interactive-ecg-generator/
 
 **Offline:**
 
-Open `index.html` in Chrome, Edge, Firefox, or Safari.
-
-The application loads its styling and JavaScript modules from the `web/` directory.
+Download `index.html` and open in Chrome, Edge, Firefox, or Safari.
 
 ### 2. Python ECG Simulation
 
