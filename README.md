@@ -4,63 +4,71 @@
 
 An interactive, biologically grounded **Lead II Electrocardiogram (ECG) monitor**, developed as part of the **Intelligent Information Services (IIS)** course.
 
-The application simulates the Sinoatrial (SA) node pacemaker under autonomic nervous system control, incorporating the balance between sympathetic and parasympathetic activity. The generated cardiac activity is projected onto a real-time Lead II ECG waveform using the **Gaussian Superposition Model**.
+The application simulates the Sinoatrial (SA) node pacemaker under autonomic nervous system control, incorporating the balance between sympathetic and parasympathetic activity. The resulting cardiac activity is projected onto a real-time Lead II ECG waveform using the **Gaussian Superposition Model**.
 
-The project includes an interactive web-based ECG monitor and Python-based simulation components for exploring cardiac signal generation and physiological parameter modulation.
+The project combines an interactive web-based ECG monitor with Python-based simulation components, providing an environment for exploring cardiac signal generation and physiological parameter modulation.
 
 ## Main Features
 
-- **Real-Time Lead II ECG Oscilloscope** — live visualization of the synthetic ECG waveform with a 250 Hz sampling frequency.
-- **Autonomic Tone Control (SA Node)** — adjust sympathetic and parasympathetic activity and observe its effects on heart rate (BPM), PR interval, and QT interval.
+- **Real-Time Lead II ECG Oscilloscope** — live visualization of the synthetic ECG waveform with a sampling frequency of 250 Hz.
+- **Autonomic Tone Control (SA Node)** — adjust sympathetic and parasympathetic activity and observe their effects on heart rate (BPM), PR interval, and QT interval.
 - **Ion Currents Control** — independently adjust the funny current (I_f), L-type calcium current (I_CaL), and potassium current (I_K) to explore their influence on the generated ECG signal.
 - **Dynamic P, Q, R, S, T Wave Controls** — independently modify individual ECG wave amplitudes in Direct Waves mode.
-- **Live ECG Signal Analyzer** — extract waveform measurements, detect R-peaks, calculate heart rate and RR intervals, and display potential signal abnormalities based on predefined thresholds.
-- **Interactive Web Interface** — browser-based monitor with real-time visualization and controls, accessible without installing Python.
+- **Live ECG Signal Analyzer** — extract waveform measurements, detect R-peaks, calculate heart rate and RR intervals, and identify potential signal abnormalities based on predefined thresholds.
+- **Interactive Web Interface** — browser-based monitor with real-time visualization and interactive controls.
+- **Standalone Offline Version** — a self-contained HTML file that allows the web application to run locally without an internet connection or Python installation.
 
 ## Project Structure
 
 ```text
 interactive-ecg-generator/
 │
-├── ecg_project_v2/                 # Python ECG simulation project
-│   ├── constants.py                # Sampling rate, SA node, ion current coefficients & UI colors
-│   ├── ecg_engine.py               # ECGSimulationEngine (Ion Currents & Direct Waves modes)
-│   ├── ecg_analyzer.py             # ECGSignalAnalyzer (R-peak detection & clinical status)
-│   ├── ecg_ui.py                   # Real-time dark monitor, mode switches, sliders & analyzer panel
-│   └── main.py                     # Application entry point
+├── index.html                      # Main online web application
+├── offline-ecg-generator.html      # Standalone offline web application
+│
+├── web/
+│   ├── style.css                   # Application styling
+│   └── js/
+│       ├── constants.js            # Simulation constants and default values
+│       ├── engine.js               # ECG simulation engine
+│       ├── analyzer.js             # ECG signal analysis and peak detection
+│       └── ui.js                   # User interface and visualization logic
 │
 ├── base_signal_representation/
 │   └── model.ipynb                 # Single-heartbeat Gaussian exploration notebook
 │
-├── web/                            # Web monitor assets & JavaScript modules
-│   ├── style.css                   # Dark hospital monitor styling & layout
-│   └── js/
-│       ├── constants.js            # Sampling rate, SA node, ion current coefficients & defaults
-│       ├── engine.js               # ECG simulation engine (Ion Currents & Direct Waves modes)
-│       ├── analyzer.js             # Live R-peak detection & clinical status analyzer
-│       └── ui.js                   # Canvas rendering, mode switches, sliders & analyzer UI
-│
-├── index.html                      # Offline application entry point
+├── ecg_project_v2/                 # Python ECG simulation project
 │
 ├── ECG_Project_Report.docx         # Project report
-│
+├── Possible_Research_Paths.docx    # Potential research directions
 ├── requirements.txt                # Python dependencies
+├── .gitignore
 └── README.md
 ```
 
 ## Running the Application
 
-### 1. Web Version (Recommended)
+### 1. Web Application
 
-The web application can be accessed directly through a browser without installing Python or additional dependencies.
+The project provides two ways to run the interactive ECG monitor.
 
-**Online (GitHub Pages):**
+**Online version (GitHub Pages)**
+
+Access the application directly through a web browser:
 
 https://dominikakie.github.io/interactive-ecg-generator/
 
-**Offline:**
+The online version requires an internet connection to access the hosted application.
 
-Download `index.html` and open in Chrome, Edge, Firefox, or Safari.
+**Offline version**
+
+The project also includes a standalone HTML version.
+
+1. Download `offline-ecg-generator.html`.
+2. Open the file in Chrome, Edge, Firefox, or Safari.
+3. Use the application directly in your browser without installing Python or additional dependencies.
+s
+The offline version is intended to work independently of the other project files.
 
 ### 2. Python ECG Simulation
 
@@ -82,7 +90,7 @@ Run the application:
 python main.py
 ```
 
-*Note: The Python entry point and module structure should match the files available in `ecg_project_v2/`.*
+*Note: The Python entry point and module structure should correspond to the files available in `ecg_project_v2/`.*
 
 ### 3. Exploratory Jupyter Notebook
 
@@ -98,7 +106,7 @@ jupyter notebook base_signal_representation/model.ipynb
 - **NumPy** — numerical computations.
 - **Matplotlib** — Python-based signal visualization.
 - **HTML5** — web application structure.
-- **CSS3** — web interface styling.
+- **CSS3** — user interface styling.
 - **JavaScript** — real-time ECG simulation, visualization, and signal analysis.
 
 ## Disclaimer
