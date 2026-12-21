@@ -40,7 +40,6 @@ interactive-ecg-generator/
 ├── ecg_project_v2/                 # Python ECG simulation project
 │
 ├── ECG_Project_Report.docx         # Project report
-├── Possible_Research_Paths.docx    # Potential research directions
 ├── requirements.txt                # Python dependencies
 ├── .gitignore
 └── README.md
@@ -67,7 +66,7 @@ The project also includes a standalone HTML version.
 1. Download `offline-ecg-generator.html`.
 2. Open the file in Chrome, Edge, Firefox, or Safari.
 3. Use the application directly in your browser without installing Python or additional dependencies.
-s
+
 The offline version is intended to work independently of the other project files.
 
 ### 2. Python ECG Simulation
